@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: paas-postgres
+    environment:
+      POSTGRES_USER: paas
+      POSTGRES_PASSWORD: paas_dev_password
+      POSTGRES_DB: paas
+    ports:
+      - "5433:5432"
+    volumes:
+      - paas_pgdata:/var/lib/postgresql/data
+
+volumes:
+  paas_pgdata:
